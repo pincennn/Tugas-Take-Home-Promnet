@@ -1,0 +1,153 @@
+:root {
+    --primary-color: #ff6b6b; 
+    --secondary-color: #48dbfb; 
+    --background-color: #f5f6fa;
+    --text-color: #2f3640;
+    --done-color: #2ecc71; 
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    color: var(--text-color);
+}
+
+.container {
+    background-color: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 500px;
+}
+
+h1 {
+    text-align: center;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    font-weight: 700;
+}
+
+.input-section {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+#todoInput {
+    flex-grow: 1;
+    padding: 12px 15px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: all 0.3s;
+}
+
+#todoInput:focus {
+    border-color: var(--secondary-color);
+    box-shadow: 0 0 5px rgba(72, 219, 251, 0.5);
+    outline: none;
+}
+
+#addButton {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.3s, transform 0.1s;
+    display: flex;
+    align-items: center;
+}
+
+#addButton:hover {
+    background-color: #e55a5a;
+}
+
+#addButton:active {
+    transform: scale(0.98);
+}
+
+.plus-icon {
+    font-size: 20px;
+    margin-right: 5px;
+    line-height: 1;
+}
+
+#todoList {
+    list-style: none;
+    padding: 0;
+}
+
+#todoList li {
+    background-color: var(--background-color);
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer; 
+    transition: all 0.3s ease-out;
+    border-left: 5px solid var(--secondary-color);
+}
+
+#todoList li.completed {
+    background-color: #e8f8f5; 
+    border-left-color: var(--done-color);
+    opacity: 0.7;
+    text-decoration: line-through;
+    color: #888;
+}
+
+.task-text {
+    flex-grow: 1;
+    font-weight: 500;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    font-size: 20px;
+    cursor: pointer;
+    margin-left: 15px;
+    transition: color 0.2s, transform 0.2s;
+}
+
+.delete-btn:hover {
+    color: #cc0000;
+    transform: scale(1.1);
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#todoList li {
+    animation: slideIn 0.3s ease-out;
+}
+
+.edit-input {
+    flex-grow: 1;
+    padding: 5px;
+    border: 1px solid var(--secondary-color);
+    border-radius: 5px;
+    font-size: 16px;
+    margin-right: 15px; 
+}
